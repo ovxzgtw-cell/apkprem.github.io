@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Penjual</title>
+  <style>
+    body {font-family: Arial, sans-serif; background:#f8fafc; padding:20px;}
+    h2 {color:#0f172a;}
+    ul {list-style:none; padding:0;}
+    li {background:#e2e8f0; margin:8px 0; padding:10px; border-radius:6px;}
+  </style>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+</head>
+<body>
+  <h2>Notifikasi Pesanan Baru</h2>
+  <ul id="orderList"></ul>
+
+  <script>
+    const orderList = document.getElementById("orderList");
+    db.ref("orders").on("child_added", function(snapshot){
+      const order = snapshot.val();
+      const li = document.createElement("li");
+      li.textContent = order.buyer_name + " membeli " + order.product_name;
+      orderList.appendChild(li);
+      alert("🔔 Pesanan baru dari " + order.buyer_name);
+    });
+  </script>
+</body>
+</html>

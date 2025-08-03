@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jual APK Premium - GHOW ID</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+    body {background: #0f172a; color: #fff;}
+    header {
+      background: #1e293b;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { color: #38bdf8; font-size: 24px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+    }
+    nav a:hover { color: #38bdf8; }
+    .hero {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero h2 { font-size: 36px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; color: #cbd5e1; margin-bottom: 20px; }
+    .btn {
+      background: #38bdf8;
+      color: #000;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn:hover { background: #0ea5e9; }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .section h3 {
+      font-size: 28px;
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    .apk-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .apk-card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .apk-card:hover {
+      transform: translateY(-5px);
+      background: #334155;
+    }
+
+    .apk-card h4 { color: #fff; margin-bottom: 10px; }
+    .apk-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e293b;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    form input, form select {
+      padding: 10px;
+      margin: 8px;
+      width: 80%;
+      border-radius: 5px;
+      border: none;
+    }
+  </style>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>GHOW Store</h1>
+  <nav>
+    <a href="#produk">Produk</a>
+    <a href="#order">Order</a>
+  </nav>
+  <button class="btn" onclick="toggleMode()">🌗</button>
+</header>
+
+<section class="hero">
+  <h2>Jual APK Premium Original</h2>
+  <p>CapCut, Canva, Alight Motion, VN Pro, dan lainnya. Langsung aktif & tanpa iklan!</p>
+  <a href="#order" class="btn">Pesan Sekarang</a>
+</section>
+
+<section class="section" id="produk">
+  <h3>Produk Unggulan</h3>
+  <div class="apk-list">
+    <div class="apk-card">
+      <h4>CapCut Pro</h4>
+      <p>Edit video tanpa watermark dan iklan.</p>
+      <p><strong>Harga:</strong> Rp 10.000 / bulan</p>
+    </div>
+    <div class="apk-card">
+      <h4>Canva Premium</h4>
+      <p>Akses ribuan template eksklusif & elemen pro.</p>
+      <p><strong>Harga:</strong> Rp 15.000 / bulan</p>
+    </div>
+    <div class="apk-card">
+      <h4>Alight Motion Pro</h4>
+      <p>Unlock fitur premium & ekspor tanpa watermark.</p>
+      <p><strong>Harga:</strong> Rp 12.000 / bulan</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <h3>Pesan Sekarang</h3>
+  <form id="orderForm">
+    <input type="text" id="buyerName" placeholder="Nama Anda" required><br>
+    <select id="productSelect" required>
+      <option value="">Pilih Produk</option>
+      <option value="CapCut Pro">CapCut Pro</option>
+      <option value="Canva Premium">Canva Premium</option>
+      <option value="Alight Motion Pro">Alight Motion Pro</option>
+    </select><br>
+    <button type="submit" class="btn">Kirim Pesanan</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 GHOW Store. Semua hak dilindungi.
+</footer>
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle('dark-mode');
+  }
+
+  function sendWhatsApp(buyer, product){
+    const token = "API_TOKEN_FONNTE"; // Ganti token API
+    const penjual_no = "628123456789"; // Nomor penjual
+    const pesan = `📦 Pesanan Baru!\n\nPembeli: ${buyer}\nProduk: ${product}\nSegera diproses ya!`;
+
+    fetch("https://api.fonnte.com/send", {
+      method: "POST",
+      headers: { "Authorization": token },
+      body: new URLSearchParams({ target: penjual_no, message: pesan })
+    })
+    .then(res => res.text())
+    .then(() => console.log("Notifikasi WA terkirim"))
+    .catch(err => console.error("Gagal kirim WA:", err));
+  }
+
+  document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const buyer = document.getElementById("buyerName").value;
+    const product = document.getElementById("productSelect").value;
+
+    db.ref("orders").push({
+      buyer_name: buyer,
+      product_name: product,
+      status: "pending",
+      created_at: new Date().toISOString()
+    });
+
+    sendWhatsApp(buyer, product); // kirim notif WA
+    alert("Pesanan berhasil dikirim! Kami akan menghubungi Anda via WhatsApp.");
+    document.getElementById("orderForm").reset();
+  });
+</script>
+
+</body>
+</html>
